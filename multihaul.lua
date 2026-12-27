@@ -248,6 +248,9 @@ dfhack.onStateChange[GLOBAL_KEY] = function(sc)
     end
     if sc == SC_MAP_LOADED then
         load_state()
+        if state.enabled then
+            eventful.onJobInitiated[GLOBAL_KEY] = on_new_job
+        end
     end
 end
 
